@@ -84,7 +84,7 @@ export default function AIPracticePage() {
     setBatchIndex(0);
 
     try {
-      const initialBatchSize = Math.min(10, count);
+      const initialBatchSize = Math.min(5, count); // Keep batches small for serverless timeout limits
 
       const res = await fetch("/api/generate-questions", {
         method: "POST",

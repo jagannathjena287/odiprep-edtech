@@ -2,8 +2,11 @@ import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { CohereClient } from 'cohere-ai';
 
+// Increase serverless function timeout (Netlify/Vercel)
+export const maxDuration = 60;
+
 const genAI = new GoogleGenerativeAI((process.env.GEMINI_API_KEY || '').trim());
-const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" }); // Faster than 2.5-flash
 
 const cohere = new CohereClient({
   token: (process.env.COHERE_API_KEY || '').trim(),
@@ -41,7 +44,7 @@ export async function POST(req: Request) {
         { role: 'user', parts: [{ text: SYSTEM_PROMPT + '\n\n' + basePrompt }] }
       ],
       generationConfig: {
-        temperature: 0.7, // Higher temp to ensure variety across batches
+        temperature: 0.4, // Lower = faster and more consistent output
       }
     });
 

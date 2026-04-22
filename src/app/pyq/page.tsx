@@ -7,19 +7,23 @@ import { PYQuestion } from "./types";
 
 export default function PYQPage() {
   const [search, setSearch] = useState("");
-  const [filterExam, setFilterExam] = useState("All");
-  const [filterSubject, setFilterSubject] = useState("All");
-  const [filterYear, setFilterYear] = useState("All");
+  const [filterExam, setFilterExam] = useState("");
+  const [filterSubject, setFilterSubject] = useState("");
+  const [filterYear, setFilterYear] = useState("");
   const [lang, setLang] = useState<"en" | "od">("en");
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [expandedIds, setExpandedIds] = useState<number[]>([]);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [allQuestions, setAllQuestions] = useState<PYQuestion[]>(PYQ_DATA);
   const [loading, setLoading] = useState(true);
 
-  // Dynamic filter options
-  const [exams, setExams] = useState(["All", "OSSC", "OSSSC"]);
-  const [subjects, setSubjects] = useState(["All", "Odisha GK", "Indian Polity", "Odisha History", "General Science", "Mathematics", "English", "Computer", "Geography"]);
-  const [years, setYears] = useState(["All", "2023", "2022", "2021", "2020"]);
+  // Predefined filter options
+  const PREDEFINED_EXAMS = ["OSSC", "OSSSC"];
+  const PREDEFINED_SUBJECTS = ["Odisha GK", "Indian Polity", "Odisha History", "General Science", "Mathematics", "English", "Computer", "Geography"];
+  const PREDEFINED_YEARS = ["2023", "2022", "2021", "2020", "2019"];
+
+  const [exams, setExams] = useState([...PREDEFINED_EXAMS, "Other"]);
+  const [subjects, setSubjects] = useState([...PREDEFINED_SUBJECTS, "Other"]);
+  const [years, setYears] = useState([...PREDEFINED_YEARS, "Other"]);
 
   useEffect(() => {
     fetch("/api/questions")
@@ -33,24 +37,40 @@ export default function PYQPage() {
           const combined = [...PYQ_DATA, ...adminQs];
           setAllQuestions(combined);
           
-          // Update filters based on actual data
-          const uniqueExams = Array.from(new Set(combined.map(q => q.exam))).sort();
-          const uniqueSubjects = Array.from(new Set(combined.map(q => q.subject))).sort();
-          const uniqueYears = Array.from(new Set(combined.map(q => q.year))).sort((a, b) => b.localeCompare(a));
-          
-          setExams(["All", ...uniqueExams]);
-          setSubjects(["All", ...uniqueSubjects]);
-          setYears(["All", ...uniqueYears]);
+          // Here we could update dynamic arrays, but since we rely on PREDEFINED and "Other", 
+          // we keep the static lists plus "Other" as the options. 
+          // If you wanted dynamic arrays, we would union them here, but the user explicitly
+          // wants predefined lists + "Other".
+          setExams([...PREDEFINED_EXAMS, "Other"]);
+          setSubjects([...PREDEFINED_SUBJECTS, "Other"]);
+          setYears([...PREDEFINED_YEARS, "Other"]);
         }
       })
       .catch(e => console.error("Error loading questions:", e))
       .finally(() => setLoading(false));
   }, []);
 
+  const hasSelectedFilters = filterExam !== "" || filterSubject !== "" || filterYear !== "";
+
   const filtered = allQuestions.filter(q => {
-    if (filterExam !== "All" && q.exam !== filterExam) return false;
-    if (filterSubject !== "All" && q.subject !== filterSubject) return false;
-    if (filterYear !== "All" && q.year !== filterYear) return false;
+    if (filterExam) {
+      if (filterExam === "Other") {
+        if (PREDEFINED_EXAMS.includes(q.exam)) return false;
+      } else if (q.exam !== filterExam) return false;
+    }
+    
+    if (filterSubject) {
+      if (filterSubject === "Other") {
+        if (PREDEFINED_SUBJECTS.includes(q.subject)) return false;
+      } else if (q.subject !== filterSubject) return false;
+    }
+    
+    if (filterYear) {
+      if (filterYear === "Other") {
+        if (PREDEFINED_YEARS.includes(q.year)) return false;
+      } else if (q.year !== filterYear) return false;
+    }
+
     if (search.trim()) {
       const s = search.toLowerCase();
       return q.question_en.toLowerCase().includes(s) || q.subject.toLowerCase().includes(s);
@@ -59,7 +79,33 @@ export default function PYQPage() {
   });
 
   const handleSelect = (qId: number, optIdx: number) => {
+    // Only register answer if not previously answered
+    if (selectedAnswers[qId] !== undefined) return;
+    
     setSelectedAnswers(prev => ({ ...prev, [qId]: optIdx }));
+    
+    // Auto-advance after 2 seconds
+    setTimeout(() => {
+      const currentIndex = filtered.findIndex(q => q.id === qId);
+      if (currentIndex >= 0 && currentIndex + 1 < filtered.length) {
+        const nextQ = filtered[currentIndex + 1];
+        setExpandedIds(prev => {
+          if (!prev.includes(nextQ.id)) {
+            return [...prev, nextQ.id];
+          }
+          return prev;
+        });
+        
+        // Wait a slight tick for DOM update, then scroll the next question into view
+        setTimeout(() => {
+          document.getElementById(`question-${nextQ.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 100);
+      }
+    }, 2000);
+  };
+
+  const toggleExpand = (id: number) => {
+    setExpandedIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
   };
 
   return (
@@ -88,32 +134,40 @@ export default function PYQPage() {
         </div>
         <div className="flex flex-wrap gap-3">
           <select value={filterExam} onChange={e => setFilterExam(e.target.value)} className="px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white">
-            {exams.map(e => <option key={e} value={e}>{e === "All" ? "All Exams" : e}</option>)}
+            <option value="" disabled>Select Exam</option>
+            {exams.map(e => <option key={e} value={e}>{e}</option>)}
           </select>
           <select value={filterSubject} onChange={e => setFilterSubject(e.target.value)} className="px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white">
-            {subjects.map(s => <option key={s} value={s}>{s === "All" ? "All Subjects" : s}</option>)}
+            <option value="" disabled>Select Subject</option>
+            {subjects.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
           <select value={filterYear} onChange={e => setFilterYear(e.target.value)} className="px-3 py-2 rounded-lg border border-gray-300 text-sm bg-white">
-            {years.map(y => <option key={y} value={y}>{y === "All" ? "All Years" : y}</option>)}
+            <option value="" disabled>Select Year</option>
+            {years.map(y => <option key={y} value={y}>{y}</option>)}
           </select>
         </div>
       </div>
 
       {loading ? (
         <div className="text-center py-12 text-muted-foreground">Loading questions...</div>
+      ) : !hasSelectedFilters ? (
+        <div className="text-center py-16 text-muted-foreground bg-white rounded-2xl border border-gray-200">
+          <BookOpen className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+          <p className="text-lg">Please select an Exam, Subject, or Year from the filters above to view practice questions.</p>
+        </div>
       ) : (
         <>
           <p className="text-sm text-muted-foreground mb-4">{filtered.length} question{filtered.length !== 1 ? "s" : ""} found</p>
           <div className="space-y-4">
             {filtered.map(q => {
-          const isExpanded = expandedId === q.id;
+          const isExpanded = expandedIds.includes(q.id);
           const userAnswer = selectedAnswers[q.id];
           const hasAnswered = userAnswer !== undefined;
           const isCorrect = hasAnswered && userAnswer === q.answer_index;
           return (
-            <div key={q.id} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
-              <button onClick={() => setExpandedId(isExpanded ? null : q.id)} className="w-full text-left px-5 py-4 flex items-start gap-3">
-                <ChevronRight className={`w-5 h-5 mt-1 text-muted-foreground shrink-0 transition-transform ${isExpanded ? "rotate-90" : ""}`} />
+            <div key={q.id} id={`question-${q.id}`} className="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-md transition-shadow scroll-mt-24">
+              <button onClick={() => toggleExpand(q.id)} className="w-full text-left px-5 py-4 flex items-start gap-3">
+                <ChevronRight className={`w-5 h-5 mt-1 text-muted-foreground shrink-0 transition-transform duration-200 ${isExpanded ? "rotate-90" : ""}`} />
                 <div className="flex-grow">
                   <p className="font-medium leading-relaxed">{lang === "en" ? q.question_en : q.question_od}</p>
                   <div className="flex gap-2 mt-2 flex-wrap">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { BrainCircuit, Loader2, PlayCircle, LibraryBig, Languages } from "lucide-react";
 
 type Question = {
@@ -21,11 +21,51 @@ export default function AIPracticePage() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [error, setError] = useState("");
   
+  // Batching State
+  const [targetCount, setTargetCount] = useState(0);
+  const [batchIndex, setBatchIndex] = useState(0);
+  const [isFetchingBatch, setIsFetchingBatch] = useState(false);
+  
   // Test Taking State
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isTestComplete, setIsTestComplete] = useState(false);
   const [lang, setLang] = useState<"en" | "od">("en");
+
+  // Background Batch Fetching Hook
+  useEffect(() => {
+    let isMounted = true;
+    const fetchNextBatch = async () => {
+      if (isFetchingBatch || questions.length >= targetCount || targetCount === 0) return;
+      
+      setIsFetchingBatch(true);
+      try {
+        const remaining = targetCount - questions.length;
+        const nextBatchSize = Math.min(10, remaining);
+        
+        const res = await fetch("/api/generate-questions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topic, difficulty, count: nextBatchSize, batchIndex }),
+        });
+        const data = await res.json();
+        
+        if (res.ok && data.questions && isMounted) {
+          setQuestions(prev => [...prev, ...data.questions]);
+          setBatchIndex(prev => prev + 1);
+        }
+      } catch (err) {
+        console.error("Batch fetch error:", err);
+      } finally {
+        if (isMounted) setIsFetchingBatch(false);
+      }
+    };
+
+    if (!isGenerating && targetCount > 0 && questions.length > 0 && questions.length < targetCount && !isFetchingBatch) {
+      fetchNextBatch();
+    }
+    return () => { isMounted = false; };
+  }, [questions.length, targetCount, isGenerating, isFetchingBatch, topic, difficulty, batchIndex]);
 
   const generateQuestions = async () => {
     if (!topic.trim()) {
@@ -38,12 +78,16 @@ export default function AIPracticePage() {
     setIsTestComplete(false);
     setAnswers({});
     setCurrentQ(0);
+    setTargetCount(count);
+    setBatchIndex(0);
 
     try {
+      const initialBatchSize = Math.min(10, count);
+
       const res = await fetch("/api/generate-questions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic, difficulty, count }),
+        body: JSON.stringify({ topic, difficulty, count: initialBatchSize, batchIndex: 0 }),
       });
 
       const data = await res.json();
@@ -51,6 +95,7 @@ export default function AIPracticePage() {
 
       if (data.questions && data.questions.length > 0) {
         setQuestions(data.questions);
+        setBatchIndex(1);
       } else {
         throw new Error("No questions were generated. Try a different topic.");
       }
@@ -62,7 +107,26 @@ export default function AIPracticePage() {
   };
 
   const handleOptionSelect = (qIndex: number, optionIndex: number) => {
+    if (answers[qIndex] !== undefined) return; // Prevent changing answer repeatedly to maintain test integrity
     setAnswers(prev => ({ ...prev, [qIndex]: optionIndex }));
+    
+    // Auto-advance logic (like PYQ page but for single view)
+    setTimeout(() => {
+      setCurrentQ(prev => {
+        // If we are still on the same question, advance it
+        if (prev === qIndex) {
+          if (prev + 1 < questions.length) {
+            document.getElementById('test-interface')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return prev + 1;
+          } else if (prev + 1 === targetCount) {
+             // Reached the very end
+             setIsTestComplete(true);
+             return prev;
+          }
+        }
+        return prev;
+      });
+    }, 2000);
   };
 
   const calculateScore = () => {
@@ -115,13 +179,16 @@ export default function AIPracticePage() {
               </div>
               
               <div>
-                <label className="block text-sm font-semibold mb-2">Number of Questions (Max 10)</label>
+                <label className="block text-sm font-semibold mb-2">Number of Questions (Max 100)</label>
                 <input 
                   type="number" 
                   min="1" 
-                  max="10"
+                  max="100"
                   value={count}
-                  onChange={(e) => setCount(parseInt(e.target.value))}
+                  onChange={(e) => {
+                    const val = parseInt(e.target.value);
+                    setCount(isNaN(val) ? 1 : Math.min(100, Math.max(1, val)));
+                  }}
                   className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50"
                 />
               </div>
@@ -140,7 +207,7 @@ export default function AIPracticePage() {
         </div>
       ) : (
         // Test Interface
-        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
+        <div id="test-interface" className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden flex flex-col scroll-mt-24">
           {/* Header */}
           <div className="bg-gray-50 border-b border-gray-200 px-6 py-4 flex justify-between items-center">
             <div className="flex gap-2">
@@ -161,7 +228,10 @@ export default function AIPracticePage() {
 
           {!isTestComplete ? (
             <div className="p-6 md:p-8">
-              <div className="text-sm text-muted-foreground font-semibold mb-4">Question {currentQ + 1} of {questions.length}</div>
+              <div className="flex justify-between items-center mb-4">
+                <div className="text-sm text-muted-foreground font-semibold">Question {currentQ + 1} of {targetCount}</div>
+                {isFetchingBatch && <div className="text-xs text-primary font-medium flex items-center gap-1"><Loader2 className="w-3 h-3 animate-spin"/> Loading more...</div>}
+              </div>
               
               <h2 className="text-xl md:text-2xl font-medium mb-8 leading-relaxed">
                 {lang === "en" ? questions[currentQ].question_en : questions[currentQ].question_od}
@@ -169,16 +239,22 @@ export default function AIPracticePage() {
               
               <div className="space-y-3">
                 {(lang === "en" ? questions[currentQ].options_en : questions[currentQ].options_od).map((opt, idx) => {
+                  const hasAnswered = answers[currentQ] !== undefined;
                   const isSelected = answers[currentQ] === idx;
+                  const isCorrect = idx === questions[currentQ].answer_index;
+                  
+                  let btnClass = "border-gray-200 hover:border-primary/40 hover:bg-gray-50";
+                  if (hasAnswered) {
+                    if (isCorrect) btnClass = "border-green-400 bg-green-50 font-semibold text-green-800";
+                    else if (isSelected) btnClass = "border-red-400 bg-red-50 text-red-700";
+                  }
+
                   return (
                     <button
                       key={idx}
+                      disabled={hasAnswered}
                       onClick={() => handleOptionSelect(currentQ, idx)}
-                      className={`w-full text-left px-5 py-4 rounded-xl border-2 transition-all ${
-                        isSelected 
-                          ? "border-primary bg-primary/5 font-semibold text-primary" 
-                          : "border-gray-200 hover:border-primary/40 hover:bg-gray-50"
-                      }`}
+                      className={`w-full text-left px-5 py-4 rounded-xl border-2 transition-all ${btnClass}`}
                     >
                       <span className="inline-block w-8 font-bold opacity-50">{String.fromCharCode(65 + idx)}.</span>
                       {opt}
@@ -197,17 +273,22 @@ export default function AIPracticePage() {
                   Previous
                 </button>
                 
-                {currentQ < questions.length - 1 ? (
+                {currentQ < targetCount - 1 ? (
                   <button 
-                    onClick={() => setCurrentQ(prev => prev + 1)}
-                    className="px-6 py-2.5 rounded-lg bg-gray-900 text-white font-medium hover:opacity-90"
+                    disabled={currentQ >= questions.length - 1} // Disabled if next batch hasn't loaded yet
+                    onClick={() => {
+                      setCurrentQ(prev => prev + 1);
+                      document.getElementById('test-interface')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }}
+                    className="px-6 py-2.5 rounded-lg bg-gray-900 text-white font-medium hover:opacity-90 disabled:opacity-50 flex items-center gap-2"
                   >
-                    Next
+                    Next {currentQ >= questions.length - 1 && <Loader2 className="w-4 h-4 animate-spin"/>}
                   </button>
                 ) : (
                   <button 
+                    disabled={Object.keys(answers).length === 0}
                     onClick={() => setIsTestComplete(true)}
-                    className="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold shadow-lg shadow-primary/30 hover:opacity-90"
+                    className="px-6 py-2.5 rounded-lg bg-primary text-primary-foreground font-bold shadow-lg shadow-primary/30 hover:opacity-90 disabled:opacity-50"
                   >
                     Submit Test
                   </button>

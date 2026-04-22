@@ -1,0 +1,1152 @@
+[
+  {
+    "id": 1,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which is not a storage device?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଷ୍ଟୋରେଜ୍ ଡିଭାଇସ୍ ନୁହେଁ?",
+    "options_en": [
+      "Hard disk",
+      "Floppy Disk",
+      "Printer",
+      "DVD"
+    ],
+    "options_od": [
+      "ହାର୍ଡ ଡିସ୍କ",
+      "ଫ୍ଲପି ଡିସ୍କ",
+      "ପ୍ରିଣ୍ଟର",
+      "ଡିଭିଡି"
+    ],
+    "answer_index": 2,
+    "explanation": "Printer is an output device, not a storage device."
+  },
+  {
+    "id": 2,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "\"GUI\" stands for:",
+    "question_od": "\"GUI\"ର ପୂର୍ଣ୍ଣ ରୂପ କଣ?",
+    "options_en": [
+      "Graphical Universal Interface",
+      "Graphical Utility Interface",
+      "Graphical User Interface",
+      "Both a and c"
+    ],
+    "options_od": [
+      "ଗ୍ରାଫିକାଲ୍ ୟୁନିଭର୍ସାଲ୍ ଇଣ୍ଟରଫେସ୍",
+      "ଗ୍ରାଫିକାଲ୍ ୟୁଟିଲିଟି ଇଣ୍ଟରଫେସ୍",
+      "ଗ୍ରାଫିକାଲ୍ ୟୁଜର୍ ଇଣ୍ଟରଫେସ୍",
+      "a ଏବଂ c ଉଭୟ"
+    ],
+    "answer_index": 2,
+    "explanation": "GUI means Graphical User Interface."
+  },
+  {
+    "id": 3,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "A computer cannot boot if it does not have:",
+    "question_od": "ଏକ କମ୍ପ୍ୟୁଟର ଯଦି ______ ନଥାଏ, ତେବେ ଏହା ବୁଟ୍ ହେବ ନାହିଁ।",
+    "options_en": [
+      "Compiler",
+      "Operating system",
+      "Assembler",
+      "Loader"
+    ],
+    "options_od": [
+      "କମ୍ପାଇଲର୍",
+      "ଅପରେଟିଂ ସିଷ୍ଟମ୍",
+      "ଅସେମ୍ବଲର୍",
+      "ଲୋଡର୍"
+    ],
+    "answer_index": 1,
+    "explanation": "Operating system is required for booting."
+  },
+  {
+    "id": 4,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Shut down option is found in:",
+    "question_od": "Shutdown ବିକଳ୍ପ କେଉଁଠି ମିଳେ?",
+    "options_en": [
+      "Status bar",
+      "Start Menu",
+      "Title bar",
+      "Menu bar"
+    ],
+    "options_od": [
+      "ଷ୍ଟାଟସ୍ ବାର୍",
+      "ଷ୍ଟାର୍ଟ ମେନୁ",
+      "ଟାଇଟଲ୍ ବାର୍",
+      "ମେନୁ ବାର୍"
+    ],
+    "answer_index": 1,
+    "explanation": "Shutdown option is available in the Start Menu."
+  },
+  {
+    "id": 5,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which menu is used to cut, copy and paste?",
+    "question_od": "Cut, Copy ଏବଂ Paste କରିବା ପାଇଁ କେଉଁ ମେନୁ ବ୍ୟବହାର କରାଯାଏ?",
+    "options_en": [
+      "Tools",
+      "Table",
+      "File",
+      "Edit"
+    ],
+    "options_od": [
+      "ଟୁଲ୍ସ",
+      "ଟେବଲ୍",
+      "ଫାଇଲ୍",
+      "ଏଡିଟ୍"
+    ],
+    "answer_index": 3,
+    "explanation": "Edit menu contains cut, copy, and paste options."
+  },
+  {
+    "id": 6,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "A word gets selected by clicking it:",
+    "question_od": "ଏକ ଶବ୍ଦକୁ ସିଲେକ୍ଟ କରିବା ପାଇଁ କେତେଥର କ୍ଲିକ୍ କରାଯାଏ?",
+    "options_en": [
+      "Once",
+      "Twice",
+      "Three times",
+      "Four times"
+    ],
+    "options_od": [
+      "ଏକଥର",
+      "ଦୁଇଥର",
+      "ତିନିଥର",
+      "ଚାରିଥର"
+    ],
+    "answer_index": 1,
+    "explanation": "Double-click selects a word."
+  },
+  {
+    "id": 7,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Italic, Regular, Bold are known as:",
+    "question_od": "Italic, Regular, Bold କୁ କଣ କୁହାଯାଏ?",
+    "options_en": [
+      "Font styles",
+      "Font effects",
+      "Font size",
+      "Font color"
+    ],
+    "options_od": [
+      "ଫଣ୍ଟ ଷ୍ଟାଇଲ୍",
+      "ଫଣ୍ଟ ଇଫେକ୍ଟ୍",
+      "ଫଣ୍ଟ ସାଇଜ୍",
+      "ଫଣ୍ଟ ରଙ୍ଗ"
+    ],
+    "answer_index": 0,
+    "explanation": "They are types of font styles."
+  },
+  {
+    "id": 8,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Ctrl + O is used to:",
+    "question_od": "Ctrl + O କ’ଣ ପାଇଁ ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": [
+      "Delete a file",
+      "Open a new file",
+      "Open an existing file",
+      "Save the file"
+    ],
+    "options_od": [
+      "ଫାଇଲ୍ ବିଲୋପ କରିବା",
+      "ନୂତନ ଫାଇଲ୍ ଖୋଲିବା",
+      "ପୁରୁଣା ଫାଇଲ୍ ଖୋଲିବା",
+      "ଫାଇଲ୍ ସେଭ୍ କରିବା"
+    ],
+    "answer_index": 2,
+    "explanation": "Ctrl + O opens an existing file."
+  },
+  {
+    "id": 9,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "HTML stands for:",
+    "question_od": "HTMLର ପୂର୍ଣ୍ଣ ରୂପ କଣ?",
+    "options_en": [
+      "Hyper Text Making Links",
+      "Hyper Text Markup Language",
+      "Higher Textual Marking",
+      "Hyper Tool Mark Language"
+    ],
+    "options_od": [
+      "ହାଇପର ଟେକ୍ସଟ୍ ମେକିଂ ଲିଙ୍କ୍ସ",
+      "ହାଇପର ଟେକ୍ସଟ୍ ମାର୍କଅପ୍ ଲ୍ୟାଙ୍ଗୁଏଜ୍",
+      "ହାଇଅର ଟେକ୍ସଚୁଆଲ୍ ମାର୍କିଂ",
+      "ହାଇପର ଟୁଲ୍ ମାର୍କ ଲ୍ୟାଙ୍ଗୁଏଜ୍"
+    ],
+    "answer_index": 1,
+    "explanation": "HTML stands for Hyper Text Markup Language."
+  },
+  {
+    "id": 10,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Slide is a feature of:",
+    "question_od": "Slide କେଉଁ ସଫ୍ଟୱେରର ଫିଚର୍?",
+    "options_en": [
+      "MS Excel",
+      "MS PowerPoint",
+      "MS Word",
+      "MS Access"
+    ],
+    "options_od": [
+      "MS Excel",
+      "MS PowerPoint",
+      "MS Word",
+      "MS Access"
+    ],
+    "answer_index": 1,
+    "explanation": "Slides are used in MS PowerPoint presentations."
+  },
+  {
+    "id": 11,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is not related to spreadsheets?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ସ୍ପ୍ରେଡ୍‌ଶିଟ୍ ସହ ସମ୍ପର୍କିତ ନୁହେଁ?",
+    "options_en": [
+      "Formula",
+      "Cell",
+      "Character",
+      "Browser"
+    ],
+    "options_od": [
+      "ଫର୍ମୁଲା",
+      "ସେଲ୍",
+      "କ୍ୟାରେକ୍ଟର୍",
+      "ବ୍ରାଉଜର୍"
+    ],
+    "answer_index": 3,
+    "explanation": "Browser is not related to spreadsheet applications."
+  },
+  {
+    "id": 12,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which key combination deletes a word to the right of the cursor?",
+    "question_od": "କର୍ସରର ଡାହାଣ ପଟିରେ ଥିବା ଶବ୍ଦକୁ କେଉଁ କୀ ସଂଯୋଗରେ ଡିଲିଟ୍ କରାଯାଏ?",
+    "options_en": [
+      "Alt+Del",
+      "Shift+Alt+Del",
+      "Shift+Backspace",
+      "Ctrl+Del"
+    ],
+    "options_od": [
+      "Alt+Del",
+      "Shift+Alt+Del",
+      "Shift+Backspace",
+      "Ctrl+Del"
+    ],
+    "answer_index": 3,
+    "explanation": "Ctrl + Del deletes the word to the right."
+  },
+  {
+    "id": 13,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Cache memory acts between:",
+    "question_od": "Cache memory କାହାଙ୍କ ମଧ୍ୟରେ କାମ କରେ?",
+    "options_en": [
+      "CPU and hard disk",
+      "RAM and ROM",
+      "CPU and RAM",
+      "All of the above"
+    ],
+    "options_od": [
+      "CPU ଏବଂ ହାର୍ଡ ଡିସ୍କ",
+      "RAM ଏବଂ ROM",
+      "CPU ଏବଂ RAM",
+      "ଉପରୋକ୍ତ ସମସ୍ତ"
+    ],
+    "answer_index": 2,
+    "explanation": "Cache memory works between CPU and RAM to speed up processing."
+  },
+  {
+    "id": 14,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Permanent instructions are stored in:",
+    "question_od": "ସ୍ଥାୟୀ ନିର୍ଦ୍ଦେଶ କେଉଁଠି ସଂରକ୍ଷିତ ହୁଏ?",
+    "options_en": [
+      "ROM",
+      "RAM",
+      "CPU",
+      "ALU"
+    ],
+    "options_od": [
+      "ROM",
+      "RAM",
+      "CPU",
+      "ALU"
+    ],
+    "answer_index": 0,
+    "explanation": "ROM stores permanent instructions."
+  },
+  {
+    "id": 15,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which technology is used in CD-ROM?",
+    "question_od": "CD-ROM ରେ କେଉଁ ପ୍ରଯୁକ୍ତି ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": [
+      "Fiber optical",
+      "Electro-mechanical",
+      "Optical",
+      "Mechanical"
+    ],
+    "options_od": [
+      "ଫାଇବର ଅପ୍ଟିକାଲ୍",
+      "ଇଲେକ୍ଟ୍ରୋ-ମେକାନିକାଲ୍",
+      "ଅପ୍ଟିକାଲ୍",
+      "ମେକାନିକାଲ୍"
+    ],
+    "answer_index": 2,
+    "explanation": "CD-ROM uses optical technology."
+  },
+  {
+    "id": 16,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Bug means:",
+    "question_od": "Bug କ’ଣ ଅର୍ଥ କରେ?",
+    "options_en": [
+      "Syntax error",
+      "Logical error",
+      "Runtime error",
+      "All of the above"
+    ],
+    "options_od": [
+      "ସିନ୍ଟାକ୍ସ ତ୍ରୁଟି",
+      "ଲଜିକାଲ୍ ତ୍ରୁଟି",
+      "ରନ୍ଟାଇମ୍ ତ୍ରୁଟି",
+      "ଉପରୋକ୍ତ ସମସ୍ତ"
+    ],
+    "answer_index": 1,
+    "explanation": "Bug generally refers to logical error."
+  },
+  {
+    "id": 17,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Microsoft Office is an example of:",
+    "question_od": "Microsoft Office କେଉଁ ପ୍ରକାର ସଫ୍ଟୱେର?",
+    "options_en": [
+      "Commercial software",
+      "Freeware",
+      "Public domain",
+      "Semi-free"
+    ],
+    "options_od": [
+      "ବାଣିଜ୍ୟିକ ସଫ୍ଟୱେର",
+      "ଫ୍ରିୱେର",
+      "ପବ୍ଲିକ ଡୋମେନ୍",
+      "ସେମି-ଫ୍ରି"
+    ],
+    "answer_index": 0,
+    "explanation": "Microsoft Office is a paid commercial software."
+  },
+  {
+    "id": 18,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Toolbar contains:",
+    "question_od": "Toolbar ଭିତରେ କ’ଣ ଥାଏ?",
+    "options_en": [
+      "Menus",
+      "Buttons and menus",
+      "Only buttons",
+      "Only text"
+    ],
+    "options_od": [
+      "ମେନୁ",
+      "ବଟନ୍ ଏବଂ ମେନୁ",
+      "କେବଳ ବଟନ୍",
+      "କେବଳ ଟେକ୍ସଟ୍"
+    ],
+    "answer_index": 1,
+    "explanation": "Toolbar contains buttons and menus for quick access."
+  },
+  {
+    "id": 19,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Computer system is controlled by:",
+    "question_od": "କମ୍ପ୍ୟୁଟର ସିଷ୍ଟମ୍ କାହା ଦ୍ୱାରା ନିୟନ୍ତ୍ରିତ?",
+    "options_en": [
+      "RAM",
+      "ROM",
+      "CPU",
+      "Storage devices"
+    ],
+    "options_od": [
+      "RAM",
+      "ROM",
+      "CPU",
+      "ଷ୍ଟୋରେଜ୍ ଡିଭାଇସ୍"
+    ],
+    "answer_index": 2,
+    "explanation": "CPU controls all operations of a computer."
+  },
+  {
+    "id": 20,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Conversion of results into human readable form is done by:",
+    "question_od": "ଫଳାଫଳକୁ ମାନବ ପଢ଼ିପାରୁଥିବା ଆକାରକୁ କିଏ ପରିବର୍ତ୍ତନ କରେ?",
+    "options_en": [
+      "CPU",
+      "Input interface",
+      "Output interface",
+      "RAM"
+    ],
+    "options_od": [
+      "CPU",
+      "ଇନପୁଟ୍ ଇଣ୍ଟରଫେସ୍",
+      "ଆଉଟପୁଟ୍ ଇଣ୍ଟରଫେସ୍",
+      "RAM"
+    ],
+    "answer_index": 2,
+    "explanation": "Output devices convert data into human-readable form."
+  },
+  {
+    "id": 21,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Microprocessor is made up of:",
+    "question_od": "ମାଇକ୍ରୋପ୍ରୋସେସର୍ କ’ଣରୁ ତିଆରି?",
+    "options_en": [
+      "Registers",
+      "Transistors",
+      "Microchips",
+      "Program counter"
+    ],
+    "options_od": [
+      "ରେଜିଷ୍ଟର୍",
+      "ଟ୍ରାନ୍ଜିଷ୍ଟର୍",
+      "ମାଇକ୍ରୋଚିପ୍",
+      "ପ୍ରୋଗ୍ରାମ୍ କାଉଣ୍ଟର୍"
+    ],
+    "answer_index": 1,
+    "explanation": "Microprocessors consist of millions of transistors."
+  },
+  {
+    "id": 22,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Ctrl, Shift, Alt are called:",
+    "question_od": "Ctrl, Shift, Alt କୁ କ’ଣ କୁହାଯାଏ?",
+    "options_en": [
+      "Modifier keys",
+      "Function keys",
+      "Alphanumeric keys",
+      "Adjustment keys"
+    ],
+    "options_od": [
+      "ମୋଡିଫାୟର୍ କୀ",
+      "ଫଙ୍କସନ୍ କୀ",
+      "ଅଲଫାନ୍ୟୁମେରିକ୍ କୀ",
+      "ଏଡଜସ୍ଟମେଣ୍ଟ କୀ"
+    ],
+    "answer_index": 0,
+    "explanation": "They modify the function of other keys."
+  },
+  {
+    "id": 23,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "USB stands for:",
+    "question_od": "USBର ପୂର୍ଣ୍ଣ ରୂପ କଣ?",
+    "options_en": [
+      "Uniform Service Bus",
+      "Universal Serial Bus",
+      "Uniform Sector Buffer",
+      "Universal Service Bus"
+    ],
+    "options_od": [
+      "ୟୁନିଫର୍ମ ସର୍ଭିସ୍ ବସ୍",
+      "ୟୁନିଭର୍ସାଲ୍ ସିରିଆଲ୍ ବସ୍",
+      "ୟୁନିଫର୍ମ ସେକ୍ଟର୍ ବଫର୍",
+      "ୟୁନିଭର୍ସାଲ୍ ସର୍ଭିସ୍ ବସ୍"
+    ],
+    "answer_index": 1,
+    "explanation": "USB stands for Universal Serial Bus."
+  },
+  {
+    "id": 24,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Wi-Fi uses:",
+    "question_od": "Wi-Fi କ’ଣ ବ୍ୟବହାର କରେ?",
+    "options_en": [
+      "Optical fiber",
+      "Phone lines",
+      "Radio waves",
+      "Sound waves"
+    ],
+    "options_od": [
+      "ଅପ୍ଟିକାଲ୍ ଫାଇବର୍",
+      "ଫୋନ୍ ଲାଇନ୍",
+      "ରେଡିଓ ତରଙ୍ଗ",
+      "ଧ୍ୱନି ତରଙ୍ଗ"
+    ],
+    "answer_index": 2,
+    "explanation": "Wi-Fi transmits data using radio waves."
+  },
+  {
+    "id": 25,
+    "year": "2025",
+    "exam": "OSSC",
+    "subject": "Computer Awareness",
+    "question_en": "RAM allows:",
+    "question_od": "RAM କ’ଣ ସମ୍ଭବ କରେ?",
+    "options_en": [
+      "Only read",
+      "Only write",
+      "Both read and write",
+      "None"
+    ],
+    "options_od": [
+      "କେବଳ ପଢ଼ିବା",
+      "କେବଳ ଲେଖିବା",
+      "ପଢ଼ିବା ଏବଂ ଲେଖିବା",
+      "କିଛି ନୁହେଁ"
+    ],
+    "answer_index": 2,
+    "explanation": "RAM supports both read and write operations."
+  },
+  {
+    "id": 26,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is an example of an Operating System?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ଅପରେଟିଂ ସିଷ୍ଟମର ଉଦାହରଣ?",
+    "options_en": ["MS Word", "Windows 11", "Google Chrome", "MS Excel"],
+    "options_od": ["MS Word", "Windows 11", "Google Chrome", "MS Excel"],
+    "answer_index": 1,
+    "explanation": "Windows 11 is an operating system produced by Microsoft."
+  },
+  {
+    "id": 27,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "The physical parts of a computer are called:",
+    "question_od": "କମ୍ପ୍ୟୁଟରର ଭୌତିକ ଅଂଶଗୁଡ଼ିକୁ କ’ଣ କୁହାଯାଏ?",
+    "options_en": ["Software", "Hardware", "Firmware", "Shareware"],
+    "options_od": ["ସଫ୍ଟୱେର", "ହାର୍ଡୱେର", "ଫର୍ମୱେର", "ସେୟାରୱେର"],
+    "answer_index": 1,
+    "explanation": "Hardware refers to the physical components of a computer."
+  },
+  {
+    "id": 28,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the shortcut key for copying a file or text?",
+    "question_od": "ଏକ ଫାଇଲ୍ କିମ୍ବା ଟେକ୍ସଟ୍ କପି କରିବା ପାଇଁ ସର୍ଟକଟ୍ କି କ’ଣ?",
+    "options_en": ["Ctrl+V", "Ctrl+X", "Ctrl+C", "Ctrl+P"],
+    "options_od": ["Ctrl+V", "Ctrl+X", "Ctrl+C", "Ctrl+P"],
+    "answer_index": 2,
+    "explanation": "Ctrl+C is the standard shortcut for copy."
+  },
+  {
+    "id": 29,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "A computer's temporary storage area is known as:",
+    "question_od": "କମ୍ପ୍ୟୁଟରର ଅସ୍ଥାୟୀ ଷ୍ଟୋରେଜ୍ ଏରିଆ କୁ କ’ଣ କୁହାଯାଏ?",
+    "options_en": ["ROM", "RAM", "Hard Disk", "CD-ROM"],
+    "options_od": ["ROM", "RAM", "ହାର୍ଡ ଡିସ୍କ", "CD-ROM"],
+    "answer_index": 1,
+    "explanation": "RAM (Random Access Memory) is temporary storage used by the CPU."
+  },
+  {
+    "id": 30,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which device is used for input in a computer?",
+    "question_od": "କମ୍ପ୍ୟୁଟରରେ ଇନପୁଟ୍ ପାଇଁ କେଉଁ ଉପକରଣ ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["Printer", "Monitor", "Keyboard", "Speaker"],
+    "options_od": ["ପ୍ରିଣ୍ଟର", "ମନିଟର", "କିବୋର୍ଡ", "ସ୍ପିକର"],
+    "answer_index": 2,
+    "explanation": "Keyboard is an input device used to enter text and commands."
+  },
+  {
+    "id": 31,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "The full form of PDF is:",
+    "question_od": "PDF ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Portable Document Format", "Personal Document File", "Printable Document File", "Private Document Format"],
+    "options_od": ["ପୋର୍ଟେବଲ୍ ଡକ୍ୟୁମେଣ୍ଟ ଫର୍ମାଟ୍", "ପର୍ସନାଲ୍ ଡକ୍ୟୁମେଣ୍ଟ ଫାଇଲ୍", "ପ୍ରିଣ୍ଟେବଲ୍ ଡକ୍ୟୁମେଣ୍ଟ ଫାଇଲ୍", "ପ୍ରାଇଭେଟ୍ ଡକ୍ୟୁମେଣ୍ଟ ଫର୍ମାଟ୍"],
+    "answer_index": 0,
+    "explanation": "PDF stands for Portable Document Format."
+  },
+  {
+    "id": 32,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is the brain of the computer?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି କମ୍ପ୍ୟୁଟରର ମସ୍ତିଷ୍କ?",
+    "options_en": ["Monitor", "UPS", "CPU", "Keyboard"],
+    "options_od": ["ମନିଟର", "UPS", "CPU", "କିବୋର୍ଡ"],
+    "answer_index": 2,
+    "explanation": "CPU (Central Processing Unit) processes all instructions."
+  },
+  {
+    "id": 33,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "One megabyte (MB) is equal to:",
+    "question_od": "ଏକ ମେଗାବାଇଟ୍ (MB) କେତେ ସହ ସମାନ?",
+    "options_en": ["1000 KB", "1024 KB", "1024 GB", "1000 GB"],
+    "options_od": ["୧୦୦୦ KB", "୧୦୨୪ KB", "୧୦୨୪ GB", "୧୦୦୦ GB"],
+    "answer_index": 1,
+    "explanation": "1 MB = 1024 Kilobytes."
+  },
+  {
+    "id": 34,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which protocol is used for sending emails?",
+    "question_od": "ଇମେଲ୍ ପଠାଇବା ପାଇଁ କେଉଁ ପ୍ରୋଟୋକଲ୍ ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["HTTP", "FTP", "SMTP", "IP"],
+    "options_od": ["HTTP", "FTP", "SMTP", "IP"],
+    "answer_index": 2,
+    "explanation": "SMTP (Simple Mail Transfer Protocol) is used for outgoing mail."
+  },
+  {
+    "id": 35,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "In MS Word, which key is used for spell check?",
+    "question_od": "MS Word ରେ, ବନାନ ଯାଞ୍ଚ ପାଇଁ କେଉଁ କି ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["F1", "F2", "F5", "F7"],
+    "options_od": ["F1", "F2", "F5", "F7"],
+    "answer_index": 3,
+    "explanation": "F7 is the shortcut for spelling and grammar check."
+  },
+  {
+    "id": 36,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of WWW?",
+    "question_od": "WWW ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["World Wide Web", "World Web Wide", "Wide World Web", "Web World Wide"],
+    "options_od": ["ୱାର୍ଲ୍ଡ ୱାଇଡ୍ ୱେବ୍", "ୱାର୍ଲ୍ଡ ୱେବ୍ ୱାଇଡ୍", "ୱାଇଡ୍ ୱାର୍ଲ୍ଡ ୱେବ୍", "ୱେବ୍ ୱାର୍ଲ୍ଡ ୱାଇଡ୍"],
+    "answer_index": 0,
+    "explanation": "WWW stands for World Wide Web."
+  },
+  {
+    "id": 37,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which key is used to refresh a web page?",
+    "question_od": "ଏକ ୱେବ୍ ପେଜ୍ ରିଫ୍ରେଶ୍ କରିବା ପାଇଁ କେଉଁ କି ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["F2", "F5", "F10", "F12"],
+    "options_od": ["F2", "F5", "F10", "F12"],
+    "answer_index": 1,
+    "explanation": "F5 is commonly used to refresh/reload a page."
+  },
+  {
+    "id": 38,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which part of computer displays the output?",
+    "question_od": "କମ୍ପ୍ୟୁଟରର କେଉଁ ଅଂଶ ଆଉଟପୁଟ୍ ପ୍ରଦର୍ଶନ କରେ?",
+    "options_en": ["Monitor", "Mouse", "Keyboard", "CPU"],
+    "options_od": ["ମନିଟର", "ମାଉସ୍", "କିବୋର୍ଡ", "CPU"],
+    "answer_index": 0,
+    "explanation": "Monitor is the primary output device for visuals."
+  },
+  {
+    "id": 39,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the shortcut for 'Select All'?",
+    "question_od": "'Select All' ପାଇଁ ସର୍ଟକଟ୍ କି କ’ଣ?",
+    "options_en": ["Ctrl+S", "Ctrl+A", "Ctrl+Z", "Ctrl+N"],
+    "options_od": ["Ctrl+S", "Ctrl+A", "Ctrl+Z", "Ctrl+N"],
+    "answer_index": 1,
+    "explanation": "Ctrl+A selects all content in the current window."
+  },
+  {
+    "id": 40,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is a storage device?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧୁରୁ କେଉଁଟି ଏକ ଷ୍ଟୋରେଜ୍ ଡିଭାଇସ୍?",
+    "options_en": ["Monitor", "Hard Disk", "Scanner", "Mouse"],
+    "options_od": ["ମନିଟର", "ହାର୍ଡ ଡିସ୍କ", "ସ୍କାନର୍", "ମାଉସ୍"],
+    "answer_index": 1,
+    "explanation": "Hard Disk is used for permanent data storage."
+  },
+  {
+    "id": 41,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which software is used for surfing the internet?",
+    "question_od": "ଇଣ୍ଟରନେଟ୍ ବ୍ରାଉଜ୍ କରିବା ପାଇଁ କେଉଁ ସଫ୍ଟୱେର୍ ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["MS Paint", "Browser", "Notepad", "Calculator"],
+    "options_od": ["MS Paint", "ବ୍ରାଉଜର୍", "ନୋଟପ୍ୟାଡ୍", "କାଲକୁଲେଟର୍"],
+    "answer_index": 1,
+    "explanation": "A web browser like Chrome or Firefox is used to access the web."
+  },
+  {
+    "id": 42,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of LAN?",
+    "question_od": "LAN ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Local Area Network", "Long Area Network", "Local Access Network", "Local Array Network"],
+    "options_od": ["ଲୋକାଲ୍ ଏରିଆ ନେଟୱାର୍କ", "ଲଙ୍ଗ୍ ଏରିଆ ନେଟୱାର୍କ", "ଲୋକାଲ୍ ଆକ୍ସେସ୍ ନେଟୱାର୍କ", "ଲୋକାଲ୍ ଆରେ ନେଟୱାର୍କ"],
+    "answer_index": 0,
+    "explanation": "LAN stands for Local Area Network."
+  },
+  {
+    "id": 43,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Who is known as the father of computer?",
+    "question_od": "କମ୍ପ୍ୟୁଟରର ପିତା ଭାବରେ କିଏ ଜଣାଶୁଣା?",
+    "options_en": ["Bill Gates", "Charles Babbage", "Alan Turing", "Steve Jobs"],
+    "options_od": ["ବିଲ୍ ଗେଟସ୍", "ଚାର୍ଲ୍ସ ବ୍ୟାବେଜ୍", "ଏଲାନ୍ ଟ୍ୟୁରିଂ", "ଷ୍ଟିଭ୍ ଜବସ୍"],
+    "answer_index": 1,
+    "explanation": "Charles Babbage is credited with designing the first mechanical computer."
+  },
+  {
+    "id": 44,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which key is used to delete the character to the left of the cursor?",
+    "question_od": "କର୍ସରର ବାମ ପାର୍ଶ୍ୱରେ ଥିବା ଅକ୍ଷରକୁ ବିଲୋପ କରିବା ପାଇଁ କେଉଁ କି ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["Delete", "Backspace", "Enter", "Shift"],
+    "options_od": ["Delete", "Backspace", "Enter", "Shift"],
+    "answer_index": 1,
+    "explanation": "Backspace deletes text to the left; Delete deletes to the right."
+  },
+  {
+    "id": 45,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the primary function of a firewall?",
+    "question_od": "ଏକ ଫାୟାରୱାଲର ମୁଖ୍ୟ କାର୍ଯ୍ୟ କ’ଣ?",
+    "options_en": ["Monitoring", "Deleting", "Security", "Copying"],
+    "options_od": ["ମନିଟରିଂ", "ଡିଲିଟିଂ", "ସୁରକ୍ଷା", "କପିଇଂ"],
+    "answer_index": 2,
+    "explanation": "Firewalls provide security by controlling incoming/outgoing network traffic."
+  },
+  {
+    "id": 46,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is the smallest unit of data?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ତଥ୍ୟର କ୍ଷୁଦ୍ରତମ ଏକକ?",
+    "options_en": ["Bit", "Byte", "Nibble", "KB"],
+    "options_od": ["ବିଟ୍", "ବାଇଟ୍", "ନିବଲ୍", "KB"],
+    "answer_index": 0,
+    "explanation": "A Bit is the smallest unit of data in computing."
+  },
+  {
+    "id": 47,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What type of device is a computer mouse?",
+    "question_od": "କମ୍ପ୍ୟୁଟର ମାଉସ୍ କେଉଁ ପ୍ରକାରର ଉପକରଣ?",
+    "options_en": ["Output", "Input", "Storage", "Processing"],
+    "options_od": ["ଆଉଟପୁଟ୍", "ଇନପୁଟ୍", "ଷ୍ଟୋରେଜ୍", "ପ୍ରୋସେସିଂ"],
+    "answer_index": 1,
+    "explanation": "Mouse is an input device used to control the cursor."
+  },
+  {
+    "id": 48,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "In MS Excel, what is a collection of cells called?",
+    "question_od": "MS Excel ରେ, ସେଲ୍‌ଗୁଡ଼ିକର ସଂଗ୍ରହକୁ କ’ଣ କୁହାଯାଏ?",
+    "options_en": ["Workbook", "Worksheet", "Row", "Column"],
+    "options_od": ["ୱାର୍କବୁକ୍", "ୱାର୍କସିଟ୍", "ଧାଡ଼ି", "ସ୍ତମ୍ଭ"],
+    "answer_index": 1,
+    "explanation": "A worksheet is a grid made of cells."
+  },
+  {
+    "id": 49,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of URL?",
+    "question_od": "URL ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Uniform Resource Locator", "Universal Resource Locator", "Uniform Resource Link", "Universal Resource Link"],
+    "options_od": ["ୟୁନିଫର୍ମ ରିସୋର୍ସ ଲୋକେଟର୍", "ୟୁନିଭର୍ସାଲ୍ ରିସୋର୍ସ ଲୋକେଟର୍", "ୟୁନିଫର୍ମ ରିସୋର୍ସ ଲିଙ୍କ୍", "ୟୁନିଭର୍ସାଲ୍ ରିସୋର୍ସ ଲିଙ୍କ୍"],
+    "answer_index": 0,
+    "explanation": "URL stands for Uniform Resource Locator, used to address web resources."
+  },
+  {
+    "id": 50,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is not a programming language?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ପ୍ରୋଗ୍ରାମିଂ ଭାଷା ନୁହେଁ?",
+    "options_en": ["Java", "Python", "MS Word", "C++"],
+    "options_od": ["Java", "Python", "MS Word", "C++"],
+    "answer_index": 2,
+    "explanation": "MS Word is an application software, not a programming language."
+  },
+  {
+    "id": 51,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of HTTP?",
+    "question_od": "HTTP ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Hypertext Transfer Protocol", "Hypertext Travel Protocol", "Hypertext Transfer Path", "Hypertext Top Protocol"],
+    "options_od": ["ହାଇପରଟେକ୍ସଟ୍ ଟ୍ରାନ୍ସଫର ପ୍ରୋଟୋକଲ୍", "ହାଇପରଟେକ୍ସଟ୍ ଟ୍ରାଭେଲ୍ ପ୍ରୋଟୋକଲ୍", "ହାଇପରଟେକ୍ସଟ୍ ଟ୍ରାନ୍ସଫର ପାଥ୍", "ହାଇପରଟେକ୍ସଟ୍ ଟପ୍ ପ୍ରୋଟୋକଲ୍"],
+    "answer_index": 0,
+    "explanation": "HTTP is the foundation of data communication for the World Wide Web."
+  },
+  {
+    "id": 52,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which key is used to close an active window?",
+    "question_od": "ଏକ ସକ୍ରିୟ ୱିଣ୍ଡୋ ବନ୍ଦ କରିବା ପାଇଁ କେଉଁ କି ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["Alt+F4", "Ctrl+F4", "Shift+F4", "Ctrl+W"],
+    "options_od": ["Alt+F4", "Ctrl+F4", "Shift+F4", "Ctrl+W"],
+    "answer_index": 0,
+    "explanation": "Alt+F4 is the standard shortcut to close programs."
+  },
+  {
+    "id": 53,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which part of the computer is known as its 'Heart'?",
+    "question_od": "କମ୍ପ୍ୟୁଟରର କେଉଁ ଅଂଶକୁ ଏହାର 'ହୃଦୟ' କୁହାଯାଏ?",
+    "options_en": ["CPU", "Motherboard", "RAM", "Microprocessor"],
+    "options_od": ["CPU", "ମଦରବୋର୍ଡ", "RAM", "ମାଇକ୍ରୋପ୍ରୋସେସର୍"],
+    "answer_index": 1,
+    "explanation": "The Motherboard holds all critical components together like a heart."
+  },
+  {
+    "id": 54,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the shortcut to 'Paste'?",
+    "question_od": "'Paste' ପାଇଁ ସର୍ଟକଟ୍ କି କ’ଣ?",
+    "options_en": ["Ctrl+P", "Ctrl+V", "Ctrl+S", "Ctrl+X"],
+    "options_od": ["Ctrl+P", "Ctrl+V", "Ctrl+S", "Ctrl+X"],
+    "answer_index": 1,
+    "explanation": "Ctrl+V is used to paste copied or cut content."
+  },
+  {
+    "id": 55,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which memory is non-volatile?",
+    "question_od": "କେଉଁ ମେମୋରୀ ଅସ୍ଥାୟୀ ନୁହେଁ (Non-volatile)?",
+    "options_en": ["RAM", "ROM", "Cache", "Virtual Memory"],
+    "options_od": ["RAM", "ROM", "କ୍ୟାସ୍", "ଭର୍ଚୁଆଲ୍ ମେମୋରୀ"],
+    "answer_index": 1,
+    "explanation": "ROM retains data even when power is turned off."
+  },
+  {
+    "id": 56,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of RAM?",
+    "question_od": "RAM ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Random Access Memory", "Read Access Memory", "Ready Access Memory", "Real Access Memory"],
+    "options_od": ["ରାଣ୍ଡମ ଆକ୍ସେସ୍ ମେମୋରୀ", "ରିଡ୍ ଆକ୍ସେସ୍ ମେମୋରୀ", "ରେଡି ଆକ୍ସେସ୍ ମେମୋରୀ", "ରିଅଲ୍ ଆକ୍ସେସ୍ ମେମୋରୀ"],
+    "answer_index": 0,
+    "explanation": "RAM stands for Random Access Memory."
+  },
+  {
+    "id": 57,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which device converts digital signals to analog?",
+    "question_od": "କେଉଁ ଉପକରଣ ଡିଜିଟାଲ୍ ସିଗନାଲକୁ ଆନାଲଗ୍‌କୁ ପରିବର୍ତ୍ତନ କରେ?",
+    "options_en": ["Router", "Modem", "Switch", "Hub"],
+    "options_od": ["ରାଉଟର", "ମୋଡେମ୍", "ସୁଇଚ୍", "ହବ୍"],
+    "answer_index": 1,
+    "explanation": "A Modem modulates and demodulates signals for communication."
+  },
+  {
+    "id": 58,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the shortcut key to open a new file?",
+    "question_od": "ଏକ ନୂତନ ଫାଇଲ୍ ଖୋଲିବା ପାଇଁ ସର୍ଟକଟ୍ କି କ’ଣ?",
+    "options_en": ["Ctrl+N", "Ctrl+O", "Ctrl+S", "Ctrl+P"],
+    "options_od": ["Ctrl+N", "Ctrl+O", "Ctrl+S", "Ctrl+P"],
+    "answer_index": 0,
+    "explanation": "Ctrl+N opens a new document or window."
+  },
+  {
+    "id": 59,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is an output device?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ଆଉଟପୁଟ୍ ଉପକରଣ?",
+    "options_en": ["Mouse", "Keyboard", "Scanner", "Printer"],
+    "options_od": ["ମାଉସ୍", "କିବୋର୍ଡ", "ସ୍କାନର୍", "ପ୍ରିଣ୍ଟର"],
+    "answer_index": 3,
+    "explanation": "Printer produces physical copies of digital documents."
+  },
+  {
+    "id": 60,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the shortcut to 'Save' a document?",
+    "question_od": "ଏକ ଡକ୍ୟୁମେଣ୍ଟ୍ 'Save' କରିବା ପାଇଁ ସର୍ଟକଟ୍ କି କ’ଣ?",
+    "options_en": ["Ctrl+A", "Ctrl+S", "Ctrl+D", "Ctrl+X"],
+    "options_od": ["Ctrl+A", "Ctrl+S", "Ctrl+D", "Ctrl+X"],
+    "answer_index": 1,
+    "explanation": "Ctrl+S is the shortcut to save the current file."
+  },
+  {
+    "id": 61,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of CPU?",
+    "question_od": "CPU ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Central Processing Unit", "Central Power Unit", "Central Program Unit", "Core Processing Unit"],
+    "options_od": ["ସେଣ୍ଟ୍ରାଲ ପ୍ରୋସେସିଂ ୟୁନିଟ", "ସେଣ୍ଟ୍ରାଲ ପାୱାର ୟୁନିଟ", "ସେଣ୍ଟ୍ରାଲ ପ୍ରୋଗ୍ରାମ ୟୁନିଟ", "କୋର ପ୍ରୋସେସିଂ ୟୁନିଟ"],
+    "answer_index": 0,
+    "explanation": "CPU stands for Central Processing Unit."
+  },
+  {
+    "id": 62,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is used to store data permanently?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ସ୍ଥାୟୀ ଭାବରେ ତଥ୍ୟ ସଂରକ୍ଷଣ କରିବା ପାଇଁ ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["RAM", "Cache", "Hard Drive", "Register"],
+    "options_od": ["RAM", "କ୍ୟାସ୍", "ହାର୍ଡ ଡ୍ରାଇଭ୍", "ରେଜିଷ୍ଟର୍"],
+    "answer_index": 2,
+    "explanation": "Hard drives provide long-term storage for data."
+  },
+  {
+    "id": 63,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the extension of a MS Word file?",
+    "question_od": "ଏକ MS Word ଫାଇଲର ଏକ୍ସଟେନସନ କ’ଣ?",
+    "options_en": [".txt", ".xlsx", ".docx", ".pptx"],
+    "options_od": [".txt", ".xlsx", ".docx", ".pptx"],
+    "answer_index": 2,
+    "explanation": "Modern Word documents use the .docx extension."
+  },
+  {
+    "id": 64,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is a search engine?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ସର୍ଚ୍ଚ ଇଞ୍ଜିନ୍?",
+    "options_en": ["Facebook", "Google", "WhatsApp", "Instagram"],
+    "options_od": ["Facebook", "Google", "WhatsApp", "Instagram"],
+    "answer_index": 1,
+    "explanation": "Google is the world's most popular search engine."
+  },
+  {
+    "id": 65,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of IP?",
+    "question_od": "IP ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Internet Protocol", "Internal Protocol", "Internet Path", "Information Protocol"],
+    "options_od": ["ଇଣ୍ଟରନେଟ୍ ପ୍ରୋଟୋକଲ୍", "ଇଣ୍ଟରନାଲ୍ ପ୍ରୋଟୋକଲ୍", "ଇଣ୍ଟରନେଟ୍ ପାଥ୍", "ଇନଫର୍ମେସନ୍ ପ୍ରୋଟୋକଲ୍"],
+    "answer_index": 0,
+    "explanation": "IP stands for Internet Protocol."
+  },
+  {
+    "id": 66,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which key is used to cancel an operation?",
+    "question_od": "ଏକ କାର୍ଯ୍ୟକୁ ବାତିଲ କରିବା ପାଇଁ କେଉଁ କି ବ୍ୟବହୃତ ହୁଏ?",
+    "options_en": ["Enter", "Shift", "Esc", "Tab"],
+    "options_od": ["Enter", "Shift", "Esc", "Tab"],
+    "answer_index": 2,
+    "explanation": "Esc (Escape) is used to stop or cancel actions."
+  },
+  {
+    "id": 67,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is a 'Bug' in computer terminology?",
+    "question_od": "କମ୍ପ୍ୟୁଟର ପରିଭାଷାରେ 'Bug' କ’ଣ?",
+    "options_en": ["Hardware failure", "Error in program", "Virus", "Spam"],
+    "options_od": ["ହାର୍ଡୱେର୍ ବିଫଳତା", "ପ୍ରୋଗ୍ରାମରେ ତ୍ରୁଟି", "ଭାଇରସ୍", "ସ୍ପାମ୍"],
+    "answer_index": 1,
+    "explanation": "A bug is an error, flaw, or fault in a computer program."
+  },
+  {
+    "id": 68,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is an email provider?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ଇମେଲ୍ ପ୍ରଦାନକାରୀ?",
+    "options_en": ["Gmail", "VLC", "WinRAR", "Zoom"],
+    "options_od": ["Gmail", "VLC", "WinRAR", "Zoom"],
+    "answer_index": 0,
+    "explanation": "Gmail is a free email service provided by Google."
+  },
+  {
+    "id": 69,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the shortcut for 'Cut'?",
+    "question_od": "'Cut' ପାଇଁ ସର୍ଟକଟ୍ କି କ’ଣ?",
+    "options_en": ["Ctrl+C", "Ctrl+V", "Ctrl+X", "Ctrl+Z"],
+    "options_od": ["Ctrl+C", "Ctrl+V", "Ctrl+X", "Ctrl+Z"],
+    "answer_index": 2,
+    "explanation": "Ctrl+X removes the selection and puts it on the clipboard."
+  },
+  {
+    "id": 70,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which of the following is a volatile memory?",
+    "question_od": "ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ କେଉଁଟି ଏକ ଅସ୍ଥାୟୀ ମେମୋରୀ (Volatile)?",
+    "options_en": ["RAM", "ROM", "Hard Disk", "Flash Drive"],
+    "options_od": ["RAM", "ROM", "ହାର୍ଡ ଡିସ୍କ", "ଫ୍ଲାସ୍ ଡ୍ରାଇଭ୍"],
+    "answer_index": 0,
+    "explanation": "RAM is volatile as it loses data when power is lost."
+  },
+  {
+    "id": 71,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the full form of USB?",
+    "question_od": "USB ର ସମ୍ପୂର୍ଣ୍ଣ ରୂପ କ’ଣ?",
+    "options_en": ["Universal Serial Bus", "Unique Serial Bus", "Universal Smart Bus", "Unique Smart Bus"],
+    "options_od": ["ୟୁନିଭର୍ସାଲ୍ ସିରିଆଲ୍ ବସ୍", "ୟୁନିକ୍ ସିରିଆଲ୍ ବସ୍", "ୟୁନିଭର୍ସାଲ୍ ସ୍ମାର୍ଟ ବସ୍", "ୟୁନିକ୍ ସ୍ମାର୍ଟ ବସ୍"],
+    "answer_index": 0,
+    "explanation": "USB stands for Universal Serial Bus."
+  },
+  {
+    "id": 72,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "Which language does a computer understand directly?",
+    "question_od": "କେଉଁ ଭାଷାକୁ କମ୍ପ୍ୟୁଟର ସିଧାସଳଖ ବୁଝିପାରେ?",
+    "options_en": ["Java", "C++", "Machine Language", "Python"],
+    "options_od": ["Java", "C++", "ମେସିନ୍ ଲାଙ୍ଗୁଏଜ୍", "Python"],
+    "answer_index": 2,
+    "explanation": "Machine Language (binary) is directly understood by the hardware."
+  },
+  {
+    "id": 73,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the shortcut key to undo an action?",
+    "question_od": "ଏକ କାର୍ଯ୍ୟକୁ Undo କରିବା ପାଇଁ ସର୍ଟକଟ୍ କି କ’ଣ?",
+    "options_en": ["Ctrl+Y", "Ctrl+U", "Ctrl+Z", "Ctrl+X"],
+    "options_od": ["Ctrl+Y", "Ctrl+U", "Ctrl+Z", "Ctrl+X"],
+    "answer_index": 2,
+    "explanation": "Ctrl+Z reverses the last action performed."
+  },
+  {
+    "id": 74,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "What is the brain of the computer?",
+    "question_od": "କମ୍ପ୍ୟୁଟରର ମସ୍ତିଷ୍କ କିଏ?",
+    "options_en": ["Control Unit", "ALU", "CPU", "Memory"],
+    "options_od": ["କଣ୍ଟ୍ରୋଲ୍ ୟୁନିଟ୍", "ALU", "CPU", "ମେମୋରୀ"],
+    "answer_index": 2,
+    "explanation": "CPU processes all instructions and manages data."
+  },
+  {
+    "id": 75,
+    "year": "2024",
+    "exam": "OSSSC",
+    "subject": "Computer Awareness",
+    "question_en": "In computing, what is 'Spam'?",
+    "question_od": "କମ୍ପ୍ୟୁଟିଂରେ 'Spam' କ’ଣ?",
+    "options_en": ["Wanted email", "Unsolicited email", "Software", "Hardware"],
+    "options_od": ["ଲୋଡା ଥିବା ଇମେଲ୍", "ଅଯାଚିତ ଇମେଲ୍", "ସଫ୍ଟୱେର୍", "ହାର୍ଡୱେର୍"],
+    "answer_index": 1,
+    "explanation": "Spam refers to unwanted, mass-sent emails."
+  }
+]

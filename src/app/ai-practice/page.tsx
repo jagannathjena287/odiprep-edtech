@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { BrainCircuit, Loader2, PlayCircle, LibraryBig, Languages } from "lucide-react";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
 type Question = {
   question_en: string;
@@ -32,28 +33,47 @@ export default function AIPracticePage() {
   const [isTestComplete, setIsTestComplete] = useState(false);
   const [lang, setLang] = useState<"en" | "od">("en");
 
+  // Call Gemini directly from the browser — no serverless timeout!
+  const callGeminiClient = async (batchSize: number, batchIdx: number): Promise<Question[]> => {
+    const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
+    const genAI = new GoogleGenerativeAI(apiKey);
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+
+    const SYSTEM_PROMPT = `You are an expert exam setter for Odisha State Government exams (OSSC, OSSSC). Generate high-quality multiple-choice questions.
+Output ONLY a valid JSON array. No markdown, no extra text. Each object must have:
+- "question_en" (string)
+- "question_od" (string: Odia translation)
+- "options_en" (array of 4 strings)
+- "options_od" (array of 4 strings: Odia translations)
+- "answer_index" (integer 0-3)
+- "explanation" (string: brief bilingual explanation)`;
+
+    let prompt = `Generate ${batchSize} questions on "${topic}" at "${difficulty}" difficulty. Return only the JSON array.`;
+    if (batchIdx > 0) prompt += ` Batch #${batchIdx + 1}: ensure all questions are new and highly diverse.`;
+
+    const result = await model.generateContent({
+      contents: [{ role: 'user', parts: [{ text: SYSTEM_PROMPT + '\n\n' + prompt }] }],
+      generationConfig: { temperature: 0.5 }
+    });
+
+    const text = result.response.text();
+    const match = text?.match(/\[[\s\S]*\]/);
+    if (!match) throw new Error("Model returned no valid JSON array.");
+    return JSON.parse(match[0]) as Question[];
+  };
+
   // Background Batch Fetching Hook
   useEffect(() => {
     let isMounted = true;
     const fetchNextBatch = async () => {
       if (isFetchingBatch || questions.length >= targetCount || targetCount === 0) return;
-      
       setIsFetchingBatch(true);
       try {
         const remaining = targetCount - questions.length;
-        const nextBatchSize = Math.min(10, remaining);
-        
-        const res = await fetch("/api/generate-questions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ topic, difficulty, count: nextBatchSize, batchIndex }),
-        });
-        const contentType = res.headers.get('content-type') || '';
-        if (!res.ok || !contentType.includes('application/json')) return;
-        const data = await res.json();
-        
-        if (res.ok && data.questions && isMounted) {
-          setQuestions(prev => [...prev, ...data.questions]);
+        const nextBatchSize = Math.min(5, remaining);
+        const newQs = await callGeminiClient(nextBatchSize, batchIndex);
+        if (isMounted && newQs.length > 0) {
+          setQuestions(prev => [...prev, ...newQs]);
           setBatchIndex(prev => prev + 1);
         }
       } catch (err) {
@@ -70,10 +90,7 @@ export default function AIPracticePage() {
   }, [questions.length, targetCount, isGenerating, isFetchingBatch, topic, difficulty, batchIndex]);
 
   const generateQuestions = async () => {
-    if (!topic.trim()) {
-      setError("Please specify a topic");
-      return;
-    }
+    if (!topic.trim()) { setError("Please specify a topic"); return; }
     setError("");
     setIsGenerating(true);
     setQuestions([]);
@@ -82,26 +99,10 @@ export default function AIPracticePage() {
     setCurrentQ(0);
     setTargetCount(count);
     setBatchIndex(0);
-
     try {
-      const initialBatchSize = Math.min(5, count); // Keep batches small for serverless timeout limits
-
-      const res = await fetch("/api/generate-questions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ topic, difficulty, count: initialBatchSize, batchIndex: 0 }),
-      });
-
-      // Safely parse — Netlify returns HTML on function crashes, not JSON
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        throw new Error(`Server error (${res.status}): The API may be overloaded. Please try again in a moment.`);
-      }
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to fetch questions");
-
-      if (data.questions && data.questions.length > 0) {
-        setQuestions(data.questions);
+      const initialQs = await callGeminiClient(Math.min(5, count), 0);
+      if (initialQs.length > 0) {
+        setQuestions(initialQs);
         setBatchIndex(1);
       } else {
         throw new Error("No questions were generated. Try a different topic.");

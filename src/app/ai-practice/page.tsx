@@ -48,6 +48,8 @@ export default function AIPracticePage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ topic, difficulty, count: nextBatchSize, batchIndex }),
         });
+        const contentType = res.headers.get('content-type') || '';
+        if (!res.ok || !contentType.includes('application/json')) return;
         const data = await res.json();
         
         if (res.ok && data.questions && isMounted) {
@@ -90,6 +92,11 @@ export default function AIPracticePage() {
         body: JSON.stringify({ topic, difficulty, count: initialBatchSize, batchIndex: 0 }),
       });
 
+      // Safely parse — Netlify returns HTML on function crashes, not JSON
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(`Server error (${res.status}): The API may be overloaded. Please try again in a moment.`);
+      }
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to fetch questions");
 

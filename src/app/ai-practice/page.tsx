@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { BrainCircuit, Loader2, PlayCircle, LibraryBig, Languages } from "lucide-react";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 
 type Question = {
   question_en: string;
@@ -33,34 +32,23 @@ export default function AIPracticePage() {
   const [isTestComplete, setIsTestComplete] = useState(false);
   const [lang, setLang] = useState<"en" | "od">("en");
 
-  // Call Gemini directly from the browser — no serverless timeout!
-  const callGeminiClient = async (batchSize: number, batchIdx: number): Promise<Question[]> => {
-    const apiKey = process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
-    const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
-
-    const SYSTEM_PROMPT = `You are an expert exam setter for Odisha State Government exams (OSSC, OSSSC). Generate high-quality multiple-choice questions.
-Output ONLY a valid JSON array. No markdown, no extra text. Each object must have:
-- "question_en" (string)
-- "question_od" (string: Odia translation)
-- "options_en" (array of 4 strings)
-- "options_od" (array of 4 strings: Odia translations)
-- "answer_index" (integer 0-3)
-- "explanation" (string: brief bilingual explanation)`;
-
-    let prompt = `Generate ${batchSize} questions on "${topic}" at "${difficulty}" difficulty. Return only the JSON array.`;
-    if (batchIdx > 0) prompt += ` Batch #${batchIdx + 1}: ensure all questions are new and highly diverse.`;
-
-    const result = await model.generateContent({
-      contents: [{ role: 'user', parts: [{ text: SYSTEM_PROMPT + '\n\n' + prompt }] }],
-      generationConfig: { temperature: 0.5 }
+  const callQuestionApi = useCallback(async (batchSize: number, batchIdx: number): Promise<Question[]> => {
+    const res = await fetch("/api/generate-questions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        topic,
+        difficulty,
+        count: batchSize,
+        batchIndex: batchIdx,
+      }),
     });
 
-    const text = result.response.text();
-    const match = text?.match(/\[[\s\S]*\]/);
-    if (!match) throw new Error("Model returned no valid JSON array.");
-    return JSON.parse(match[0]) as Question[];
-  };
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Failed to generate questions.");
+    if (!Array.isArray(data.questions)) throw new Error("Question generator returned an invalid response.");
+    return data.questions as Question[];
+  }, [difficulty, topic]);
 
   // Background Batch Fetching Hook
   useEffect(() => {
@@ -71,7 +59,7 @@ Output ONLY a valid JSON array. No markdown, no extra text. Each object must hav
       try {
         const remaining = targetCount - questions.length;
         const nextBatchSize = Math.min(5, remaining);
-        const newQs = await callGeminiClient(nextBatchSize, batchIndex);
+        const newQs = await callQuestionApi(nextBatchSize, batchIndex);
         if (isMounted && newQs.length > 0) {
           setQuestions(prev => [...prev, ...newQs]);
           setBatchIndex(prev => prev + 1);
@@ -87,7 +75,7 @@ Output ONLY a valid JSON array. No markdown, no extra text. Each object must hav
       fetchNextBatch();
     }
     return () => { isMounted = false; };
-  }, [questions.length, targetCount, isGenerating, isFetchingBatch, topic, difficulty, batchIndex]);
+  }, [batchIndex, callQuestionApi, isFetchingBatch, isGenerating, questions.length, targetCount]);
 
   const generateQuestions = async () => {
     if (!topic.trim()) { setError("Please specify a topic"); return; }
@@ -100,7 +88,7 @@ Output ONLY a valid JSON array. No markdown, no extra text. Each object must hav
     setTargetCount(count);
     setBatchIndex(0);
     try {
-      const initialQs = await callGeminiClient(Math.min(5, count), 0);
+      const initialQs = await callQuestionApi(Math.min(5, count), 0);
       if (initialQs.length > 0) {
         setQuestions(initialQs);
         setBatchIndex(1);

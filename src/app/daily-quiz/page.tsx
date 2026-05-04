@@ -23,7 +23,6 @@ export default function DailyQuizPage() {
   const [currentQ, setCurrentQ] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [isTestComplete, setIsTestComplete] = useState(false);
-  const [lang, setLang] = useState<"en" | "od">("en");
 
   // Stopwatch Engine
   const [totalSeconds, setTotalSeconds] = useState(0);

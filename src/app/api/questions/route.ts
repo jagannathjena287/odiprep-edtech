@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { isAdminRequest } from '@/lib/adminAuth';
+import { getSupabaseAdmin } from '@/lib/supabaseAdmin';
 
 // Prevent Next.js from statically caching this API route
 export const dynamic = 'force-dynamic';
@@ -41,6 +43,10 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  if (!(await isAdminRequest(req))) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   let body: unknown;
   try {
     body = await req.json();
@@ -88,25 +94,31 @@ export async function POST(req: Request) {
   if (Array.isArray(body)) {
     // Bulk insert map
     const rows = body.map(q => mapToDb(q as Record<string, unknown>));
-    const { data, error } = await supabase.from('questions').insert(rows).select();
+    const supabaseAdmin = getSupabaseAdmin();
+    const { data, error } = await supabaseAdmin.from('questions').insert(rows).select();
     
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-    const { count } = await supabase.from('questions').select('*', { count: 'exact', head: true });
+    const { count } = await supabaseAdmin.from('questions').select('*', { count: 'exact', head: true });
     return NextResponse.json({ message: `Added ${data?.length ?? rows.length} questions successfully`, total: count ?? 0 });
   } else {
     // Single insert
     const row = mapToDb(body as Record<string, unknown>);
-    const { data, error } = await supabase.from('questions').insert([row]).select().single();
+    const supabaseAdmin = getSupabaseAdmin();
+    const { data, error } = await supabaseAdmin.from('questions').insert([row]).select().single();
     
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-    const { count } = await supabase.from('questions').select('*', { count: 'exact', head: true });
+    const { count } = await supabaseAdmin.from('questions').select('*', { count: 'exact', head: true });
     return NextResponse.json({ message: 'Question added successfully', question: data, total: count ?? 0 });
   }
 }
 
 export async function DELETE(req: Request) {
+  if (!(await isAdminRequest(req))) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   let id: number;
   try {
     ({ id } = await req.json());
@@ -114,10 +126,10 @@ export async function DELETE(req: Request) {
     return NextResponse.json({ error: 'Invalid JSON body' }, { status: 400 });
   }
 
-  const { error } = await supabase.from('questions').delete().eq('id', id);
+  const supabaseAdmin = getSupabaseAdmin();
+  const { error } = await supabaseAdmin.from('questions').delete().eq('id', id);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-  const { count } = await supabase.from('questions').select('*', { count: 'exact', head: true });
+  const { count } = await supabaseAdmin.from('questions').select('*', { count: 'exact', head: true });
   return NextResponse.json({ message: 'Deleted', total: count ?? 0 });
 }
-

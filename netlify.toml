@@ -4,3 +4,6 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+[functions."generate-daily"]
+  schedule = "0 2 * * *"

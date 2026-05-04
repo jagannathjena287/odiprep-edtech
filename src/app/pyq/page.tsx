@@ -5,6 +5,10 @@ import { BookOpen, Search, ChevronRight, Languages, CheckCircle2, XCircle } from
 import { PYQ_DATA } from "./data";
 import { PYQuestion } from "./types";
 
+const PREDEFINED_EXAMS = ["OSSC", "OSSSC"];
+const PREDEFINED_SUBJECTS = ["Odisha GK", "Indian Polity", "Odisha History", "General Science", "Mathematics", "English", "Computer", "Geography"];
+const PREDEFINED_YEARS = ["2023", "2022", "2021", "2020", "2019"];
+
 export default function PYQPage() {
   const [search, setSearch] = useState("");
   const [filterExam, setFilterExam] = useState("");
@@ -15,11 +19,6 @@ export default function PYQPage() {
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [allQuestions, setAllQuestions] = useState<PYQuestion[]>(PYQ_DATA);
   const [loading, setLoading] = useState(true);
-
-  // Predefined filter options
-  const PREDEFINED_EXAMS = ["OSSC", "OSSSC"];
-  const PREDEFINED_SUBJECTS = ["Odisha GK", "Indian Polity", "Odisha History", "General Science", "Mathematics", "English", "Computer", "Geography"];
-  const PREDEFINED_YEARS = ["2023", "2022", "2021", "2020", "2019"];
 
   const [exams, setExams] = useState([...PREDEFINED_EXAMS, "Other"]);
   const [subjects, setSubjects] = useState([...PREDEFINED_SUBJECTS, "Other"]);

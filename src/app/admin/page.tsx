@@ -16,8 +16,6 @@ type Question = {
   explanation: string;
 };
 
-const ADMIN_PASSWORD = "odiprep2026";
-
 const EMPTY_Q: Question = {
   year: "2024", exam: "OSSC", subject: "Odisha GK",
   question_en: "", question_od: "",
@@ -31,6 +29,8 @@ const SUBJECTS = ["Odisha GK", "Indian Polity", "Odisha History", "General Scien
 export default function AdminPage() {
   const [authed, setAuthed] = useState(false);
   const [pwd, setPwd] = useState("");
+  const [loginMsg, setLoginMsg] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
   const [tab, setTab] = useState<"add" | "bulk" | "manage">("add");
 
   // Add form
@@ -59,9 +59,24 @@ export default function AdminPage() {
 
   useEffect(() => { if (authed && tab === "manage") fetchQuestions(); }, [authed, tab, fetchQuestions]);
 
-  const handleLogin = () => {
-    if (pwd === ADMIN_PASSWORD) setAuthed(true);
-    else alert("Wrong password");
+  const handleLogin = async () => {
+    setLoginMsg("");
+    setLoggingIn(true);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: pwd }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Login failed");
+      setAuthed(true);
+      setPwd("");
+    } catch (error) {
+      setLoginMsg(error instanceof Error ? error.message : "Login failed");
+    } finally {
+      setLoggingIn(false);
+    }
   };
 
   const handleAddSingle = async () => {
@@ -74,9 +89,11 @@ export default function AdminPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to add question");
-      setMsg(`✅ ${data.message}. Total questions: ${data.total}`);
+      setMsg(`${data.message}. Total questions: ${data.total}`);
       setForm({ ...EMPTY_Q });
-    } catch { setMsg("❌ Error saving question"); }
+    } catch (error) {
+      setMsg(error instanceof Error ? error.message : "Error saving question");
+    }
     setSaving(false);
   };
 
@@ -91,20 +108,25 @@ export default function AdminPage() {
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to upload questions");
-      setBulkMsg(`✅ ${data.message}. Total: ${data.total}`);
+      setBulkMsg(`${data.message}. Total: ${data.total}`);
       setBulkJson("");
     } catch (e: unknown) {
-      setBulkMsg(`❌ ${e instanceof Error ? e.message : String(e)}`);
+      setBulkMsg(e instanceof Error ? e.message : String(e));
     }
     setBulkSaving(false);
   };
 
   const handleDelete = async (id: number) => {
     if (!confirm("Delete this question?")) return;
-    await fetch("/api/questions", {
+    const res = await fetch("/api/questions", {
       method: "DELETE", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id }),
     });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      alert(data.error || "Failed to delete question");
+      return;
+    }
     fetchQuestions();
   };
 
@@ -127,7 +149,11 @@ export default function AdminPage() {
           <input type="password" value={pwd} onChange={e => setPwd(e.target.value)}
             onKeyDown={e => e.key === "Enter" && handleLogin()}
             placeholder="Password" className="w-full px-4 py-3 rounded-lg border border-gray-300 mb-4 focus:outline-none focus:ring-2 focus:ring-primary/50" />
-          <button onClick={handleLogin} className="w-full bg-primary text-white py-3 rounded-xl font-bold hover:opacity-90">Login</button>
+          {loginMsg && <p className="text-red-600 text-sm font-medium mb-4">{loginMsg}</p>}
+          <button onClick={handleLogin} disabled={loggingIn} className="w-full bg-primary text-white py-3 rounded-xl font-bold hover:opacity-90 disabled:opacity-70 flex items-center justify-center gap-2">
+            {loggingIn && <Loader2 className="w-4 h-4 animate-spin" />}
+            Login
+          </button>
         </div>
       </div>
     );

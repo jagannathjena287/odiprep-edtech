@@ -77,6 +77,8 @@ The browser must not import Gemini SDKs or read `NEXT_PUBLIC_GEMINI_API_KEY`. Al
 - Config: `netlify.toml`
 - Scheduled functions are configured in `netlify.toml`.
 - Heavy scheduled work should be queued to background functions.
+- Netlify is linked to GitHub. The normal publishing path is to commit and push to GitHub, then let Netlify auto-deploy from `main`.
+- Do not use `npx netlify deploy --prod` as the default publishing flow. Use manual Netlify deploys only for urgent production debugging when the user explicitly asks for an immediate deploy or when GitHub-triggered deploys are unavailable.
 - After local changes, run:
 
 ```bash
@@ -84,14 +86,18 @@ npm run lint
 npm run build
 ```
 
-- Deploy manually only when needed:
+- Default publish flow:
 
 ```bash
-npx netlify deploy
-npx netlify deploy --prod
+git status --short --branch
+npm run lint
+npm run build
+git add <intended-files>
+git commit -m "<clear message>"
+git push origin main
 ```
 
-GitHub pushes to `main` also trigger Netlify because the site is connected to the GitHub repo.
+The push to `origin main` should trigger Netlify automatically.
 
 ## Supabase Notes
 
@@ -117,7 +123,7 @@ curl -X POST "https://odiprep-edtech.netlify.app/api/daily-quiz" \
 - Check state first: `git status --short --branch`
 - Run lint/build before committing.
 - Commit only intended files.
-- Push to `origin main` only after verification.
+- Push to `origin main` after verification so GitHub remains the source of truth and Netlify auto-publishes from the linked repository.
 - If changes are experimental, use a feature branch instead of committing directly to `main`.
 
 ## Common Checks

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
+import { DAILY_QUIZ_SOURCES } from '@/lib/dailyQuizGenerator';
 
 // High cache revalidation so the server isn't bombarded by DB queries unnecessarily
 export const revalidate = 600; 
@@ -24,8 +25,15 @@ export async function POST(req: Request) {
 
     if (error || !data) {
         console.warn(`[Daily Quiz API] No pre-generated data found for ${subject} on ${todayDate}`);
+        if (DAILY_QUIZ_SOURCES[subject]) {
+            const backgroundUrl = new URL('/.netlify/functions/generate-daily-background', req.url);
+            backgroundUrl.searchParams.set('subject', subject);
+            await fetch(backgroundUrl).catch(queueError => {
+                console.error(`[Daily Quiz API] Failed to queue ${subject} generation:`, queueError);
+            });
+        }
         return NextResponse.json({ 
-            error: `I'm sorry! The automated morning cron job hasn't run yet today for ${subject}. Please tell the Admin to trigger the daily scrape route!` 
+            error: `Today's ${subject} quiz is being generated now. Please try again in about a minute.`
         }, { status: 404 });
     }
 

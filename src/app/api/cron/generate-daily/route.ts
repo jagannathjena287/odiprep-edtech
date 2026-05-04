@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { DAILY_QUIZ_SOURCES, runDailyQuizSync } from '@/lib/dailyQuizGenerator';
+import { DAILY_QUIZ_SOURCES } from '@/lib/dailyQuizGenerator';
 
 // High timeout for serverless environments
 export const maxDuration = 300; 
@@ -25,9 +25,15 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: 'Unknown subject' }, { status: 400 });
     }
 
-    const results = await runDailyQuizSync(targetSubject);
+    const backgroundUrl = new URL('/.netlify/functions/generate-daily-background', req.url);
+    if (targetSubject) backgroundUrl.searchParams.set('subject', targetSubject);
 
-    return NextResponse.json({ message: "Daily Quizzes Synced Successfully!", results }, { status: 200 });
+    const queueRes = await fetch(backgroundUrl);
+    if (!queueRes.ok && queueRes.status !== 202) {
+      return NextResponse.json({ error: 'Failed to queue daily quiz generation' }, { status: 502 });
+    }
+
+    return NextResponse.json({ message: "Daily quiz generation queued successfully." }, { status: 202 });
 
   } catch (error) {
     console.error('Critical Cron Pipeline Error:', error);
